@@ -12,7 +12,7 @@ router.get("/:id", (req, res) => {
   res.json({ message: "GET a single workout" });
 });
 
-// POST a new workout
+// POST a new workouts
 router.post("/", (req, res) => {
   res.json({ message: "POST a new workout" });
 });
