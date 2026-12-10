@@ -1,6 +1,9 @@
+// Import packages
 import express from "express";
 import "dotenv/config";
+import mongoose from "mongoose";
 
+// Import routes
 import workoutsRoute from "./routes/workouts.route.js";
 
 // Express app
@@ -16,7 +19,14 @@ app.use((req, res, next) => {
 // Routes
 app.use("/api/workouts", workoutsRoute);
 
-// Listen for requests
-app.listen(port, () => {
-  console.log(`Listening on port http://localhost:${port}`);
-});
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => {
+    // Listen for requests
+    app.listen(port, () => {
+      console.log(
+        `Connceted to mongodb & Listening on port http://localhost:${port}`,
+      );
+    });
+  })
+  .catch((err) => console.log(err));
