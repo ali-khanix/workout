@@ -27,7 +27,7 @@ mongoose
     // Listen for requests
     app.listen(port, () => {
       console.log(
-        `Connceted to mongodb & Listening on port http://localhost:${port}`,
+        `Connected to mongodb & Listening on port http://localhost:${port}`
       );
     });
   })

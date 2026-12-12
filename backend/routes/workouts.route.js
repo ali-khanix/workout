@@ -1,5 +1,5 @@
 import express from "express";
-import Workout from "../models/workout.model.js";
+
 import {
   deleteSingleWorkout,
   getAllWorkouts,
