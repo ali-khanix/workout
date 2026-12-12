@@ -1,7 +1,7 @@
 // Import packages
 import express from "express";
-import "dotenv/config";
 import mongoose from "mongoose";
+import "dotenv/config";
 
 // Import routes
 import workoutsRoute from "./routes/workouts.route.js";
@@ -11,6 +11,8 @@ const app = express();
 const port = process.env.PORT;
 
 // Middlewares
+app.use(express.json());
+
 app.use((req, res, next) => {
   console.log(req.path, req.method);
   next();
