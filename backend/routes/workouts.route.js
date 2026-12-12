@@ -1,43 +1,28 @@
 import express from "express";
 import Workout from "../models/workout.model.js";
+import {
+  deleteSingleWorkout,
+  getAllWorkouts,
+  getSingleWorkout,
+  postNewWorkout,
+  updateSingleWorkout,
+} from "../controllers/workout.controller.js";
 
 const router = express.Router();
 
 // GET all workouts
-router.get("/", (req, res) => {
-  res.json({ message: "GET all workouts" });
-});
+router.get("/", getAllWorkouts);
 
 // GET a single workout
-router.get("/:id", (req, res) => {
-  res.json({ message: "GET a single workout" });
-});
+router.get("/:id", getSingleWorkout);
 
 // POST a new workouts
-router.post("/", async (req, res) => {
-  const { title, load, reps } = req.body;
-
-  try {
-    const workout = await Workout.create({
-      title,
-      load,
-      reps,
-    });
-
-    res.status(200).json(workout);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
+router.post("/", postNewWorkout);
 
 // DELETE a new workout
-router.delete("/:id", (req, res) => {
-  res.json({ message: "DELETE a workout" });
-});
+router.delete("/:id", deleteSingleWorkout);
 
 // DELETE a new workout
-router.patch("/:id", (req, res) => {
-  res.json({ message: "UPDATE a new workout" });
-});
+router.patch("/:id", updateSingleWorkout);
 
 export default router;
