@@ -12,7 +12,7 @@ export const getSingleWorkout = async (req, res) => {
 
     if (!workout) {
       return res.status(400).json({
-        message: "Workout not found",
+        error: "Workout not found",
       });
     }
 
